@@ -1,0 +1,188 @@
+<%- layout('layouts/boilerplate') %>
+
+<%- include('../partials/navbar') %>
+<!-- <div class="container mt-2">
+    <div class="row">
+        <div class="col-6 mx-auto">
+            <form action="/products" method="POST">
+                <div class="mb-3">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Name of product">
+                </div>
+
+                <div class="mb-3">
+                    <label for="img">Image:</label>
+                    <input type="text" id="img" name="image" class="form-control" placeholder="Image of product">
+                </div>
+
+                <div class="mb-3">
+                    <label for="price">Price:</label>
+                    <input type="number" id="price" name="price" class="form-control" placeholder="Price of product">
+                </div>
+
+                <div class="mb-3">
+                    <label for="desc">Description:</label>
+                    <input type="text" id="desc" name="desc" class="form-control" placeholder="Description of product">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add Product</button>
+            </form>
+        </div>
+    </div>
+</div> -->
+
+
+<div class="container-fluid py-5" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh;">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-10">
+            <!-- Header Section -->
+            <div class="text-center mb-5">
+                <div class="mb-3">
+                    <i class="fas fa-plus-circle fa-4x text-primary"></i>
+                </div>
+                <h1 class="display-5 fw-bold text-primary mb-2">Add New Product</h1>
+                <p class="lead text-muted">Fill in the details below to add a new product to your inventory</p>
+            </div>
+
+            <!-- Form Card -->
+            <div class="card shadow-lg border-0" style="border-radius: 15px; backdrop-filter: blur(10px);">
+                <div class="card-header bg-gradient text-white text-center py-4" 
+                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px 15px 0 0;">
+                    <h3 class="mb-0 fw-semibold">
+                        <i class="fas fa-box me-2"></i>Product Information
+                    </h3>
+                </div>
+                
+                <div class="card-body p-5">
+                    <form action="/products" method="POST" class="needs-validation" novalidate>
+                        <!-- Product Name -->
+                        <div class="mb-4">
+                            <label for="name" class="form-label fw-semibold text-dark">
+                                <i class="fas fa-tag me-2 text-primary"></i>Product Name
+                            </label>
+                            <input type="text" id="name" name="name" class="form-control form-control-lg" placeholder="Enter product name" style="border-radius: 10px; border: 2px solid #e9ecef; padding: 12px 16px;" required>
+                                   <div class="valid-feedback">
+                                    Looks good!
+                                    </div>
+                                    <div class="invalid-feedback">
+                                        Please enter the field.
+                                    </div>
+                        </div>
+
+                        <!-- Product Image -->
+                        <div class="mb-4">
+                            <label for="img" class="form-label fw-semibold text-dark">
+                                <i class="fas fa-image me-2 text-success"></i>Product Image URL
+                            </label>
+                            <input type="text" id="img" name="image" class="form-control form-control-lg" 
+                                   placeholder="https://example.com/image.jpg"
+                                   style="border-radius: 10px; border: 2px solid #e9ecef; padding: 12px 16px;" required>
+                            <div class="form-text">Please provide a valid image URL</div>
+                            <div class="valid-feedback">
+                                Looks good!
+                            </div>
+                            <div class="invalid-feedback">
+                                Please enter the url.
+                            </div>
+                        </div>
+
+                        <!-- Product Price -->
+                        <div class="mb-4">
+                            <label for="price" class="form-label fw-semibold text-dark">
+                                <i class="fas fa-dollar-sign me-2 text-warning"></i>Price
+                            </label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text" style="border-radius: 10px 0 0 10px; border: 2px solid #e9ecef; border-right: none;">
+                                    <i class="fas fa-rupee-sign text-success"></i>
+                                </span>
+                                <input type="number" id="price" name="price" class="form-control" placeholder="0.00"
+                                       style="border-radius: 0 10px 10px 0; border: 2px solid #e9ecef; border-left: none; padding: 12px 16px;" required>
+                                <div class="valid-feedback">
+                                    Looks good!
+                                </div>
+                                <div class="invalid-feedback">
+                                        Please enter the price.
+                                </div>     
+                            </div>
+                        </div>
+
+                        <!-- Product Description -->
+                        <div class="mb-4">
+                            <label for="desc" class="form-label fw-semibold text-dark">
+                                <i class="fas fa-align-left me-2 text-info"></i>Description
+                            </label>
+                            <textarea id="desc" name="desc" class="form-control form-control-lg" rows="4" 
+                                      placeholder="Enter detailed product description..."
+                                      style="border-radius: 10px; border: 2px solid #e9ecef; padding: 12px 16px; resize: vertical;" required></textarea>
+                            <div class="form-text">Provide a detailed description to help customers understand your product</div>
+                            <div class="valid-feedback">
+                                    Looks good!
+                            </div>
+                            <div class="invalid-feedback">
+                                        Please enter the description.
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-5">
+                            <button type="submit" class="btn btn-primary btn-lg px-5 py-3 me-md-3" 
+                                    style="border-radius: 25px; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);">
+                                <i class="fas fa-plus-circle me-2"></i>Add Product
+                            </button>
+                            <button type="reset" class="btn btn-outline-secondary btn-lg px-5 py-3" 
+                                    style="border-radius: 25px;">
+                                <i class="fas fa-undo me-2"></i>Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Additional Info Card -->
+            <div class="card mt-4 border-0" style="background: rgba(255, 255, 255, 0.8); border-radius: 15px;">
+                <div class="card-body p-4">
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3">
+                            <i class="fas fa-shield-alt fa-2x text-success mb-2"></i>
+                            <h6 class="fw-semibold">Secure</h6>
+                            <small class="text-muted">Your data is protected</small>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <i class="fas fa-rocket fa-2x text-primary mb-2"></i>
+                            <h6 class="fw-semibold">Fast</h6>
+                            <small class="text-muted">Quick product addition</small>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <i class="fas fa-check-circle fa-2x text-warning mb-2"></i>
+                            <h6 class="fw-semibold">Verified</h6>
+                            <small class="text-muted">Form validation included</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+    // iife-> Immediately Invoked Function Expression
+(() => {
+  'use strict'
+
+  // Fetch all the forms we want to apply custom Bootstrap validation styles to
+  const forms = document.querySelectorAll('.needs-validation')
+
+  // Loop over them and prevent submission
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
+
+      form.classList.add('was-validated')
+    }, false)
+  })
+})()
+</script>
